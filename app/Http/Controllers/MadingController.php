@@ -14,7 +14,7 @@ class MadingController extends Controller
 {
     public function index()
     {
-        $madings = Mading::where('submitted_by', Auth::id())->latest()->paginate(12);
+        $madings = Mading::query()->when(Auth::user()->role !== 'admin', fn ($q) => $q->where('submitted_by', Auth::id()))->latest()->paginate(12);
 
         return view('mading.index', [
             'madings' => $madings,
@@ -102,7 +102,7 @@ class MadingController extends Controller
     public function review()
     {
         return view('admin.mading', [
-            'madings' => Mading::where('status', 'menunggu')->latest()->get(),
+            'madings' => Mading::with('author')->where('status', 'menunggu')->latest()->get(),
         ]);
     }
 
@@ -119,7 +119,7 @@ class MadingController extends Controller
                 'status' => 'terbit',
                 'approved_by' => Auth::id(),
                 'published_at' => now(),
-                'expires_at' => now()->addDays($data['masa_tayang'] ?? 30),
+                'expires_at' => now()->addDays((int) ($data['masa_tayang'] ?? 30)),
                 'rejection_note' => null,
             ]);
         } else {
@@ -152,7 +152,7 @@ class MadingController extends Controller
     {
         return $request->validate([
             'judul' => 'required|string|max:180',
-            'isi' => 'required|string|min:20',
+            'isi' => 'required|string|min:5|max:20000',
             'kategori' => [
                 'required',
                 'string',
@@ -160,6 +160,11 @@ class MadingController extends Controller
                 Rule::exists('kategori_kontens', 'nama')->where(fn ($query) => $query->where('jenis', 'mading')),
             ],
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+        ], [
+            'isi.min' => 'Isi mading minimal 5 karakter.',
+            'kategori.exists' => 'Kategori mading tidak ditemukan. Periksa kategori di pengaturan Admin.',
+            'gambar.image' => 'File dokumentasi harus berupa gambar.',
+            'gambar.max' => 'Ukuran gambar maksimal 5 MB.',
         ]);
     }
 }

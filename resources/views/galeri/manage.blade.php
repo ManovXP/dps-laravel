@@ -10,6 +10,17 @@
       <div class="data-row">
         <div class="data-main"><b>{{ $g->judul }}</b><small>{{ $g->tanggal_kegiatan?->format('d M Y') ?? 'Tanggal belum diisi' }} · {{ $g->deskripsi }}</small></div>
         <a class="small-link" href="{{ asset('storage/'.$g->file) }}" target="_blank" rel="noopener">Lihat file ↗</a>
+        <details style="margin-top:10px">
+          <summary class="soft-btn" style="display:inline-block;cursor:pointer">Edit Dokumentasi</summary>
+          <form method="POST" action="{{ route('galeri.update', $g) }}" enctype="multipart/form-data" class="work-form" style="margin-top:12px">
+            @csrf @method('PUT')
+            <label>Judul<input name="judul" value="{{ $g->judul }}" required></label>
+            <label>Tanggal kegiatan<input type="date" name="tanggal_kegiatan" value="{{ $g->tanggal_kegiatan?->format('Y-m-d') }}"></label>
+            <label>Deskripsi<textarea name="deskripsi" rows="3">{{ $g->deskripsi }}</textarea></label>
+            <label>Ganti file (opsional)<input type="file" name="file" accept=".jpg,.jpeg,.png,.webp,.mp4"></label>
+            <button class="primary-btn" type="submit">Simpan Perubahan</button>
+          </form>
+        </details>
         <form method="POST" action="{{ route('galeri.destroy', $g) }}">@csrf @method('DELETE')<button class="danger-btn" type="submit" onclick="return confirm('Hapus dokumentasi?')">Hapus</button></form>
       </div>
     @empty<div class="empty-state">Belum ada dokumentasi. Unggah dokumentasi pertamamu melalui formulir di samping.</div>@endforelse

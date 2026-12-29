@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\StrukturPengurus;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class StrukturController extends Controller
 {
@@ -21,9 +22,12 @@ class StrukturController extends Controller
             'nama' => 'required|string|max:120',
             'jabatan' => 'required|string|max:120',
             'divisi' => 'nullable|string|max:120',
+            'komisi' => ['nullable', 'string', 'required_if:level,3', 'required_if:level,4', Rule::in(StrukturPengurus::COMMISSIONS)],
+            'level' => 'required|integer|min:1|max:4',
             'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'urutan' => 'required|integer|min:0',
         ]);
+        $data['divisi'] = $data['komisi'] ?? $data['divisi'] ?? null;
 
         if ($request->hasFile('foto')) {
             $data['foto'] = $request->file('foto')->store('struktur', 'public');
@@ -39,9 +43,12 @@ class StrukturController extends Controller
             'nama' => 'required|string|max:120',
             'jabatan' => 'required|string|max:120',
             'divisi' => 'nullable|string|max:120',
+            'komisi' => ['nullable', 'string', 'required_if:level,3', 'required_if:level,4', Rule::in(StrukturPengurus::COMMISSIONS)],
+            'level' => 'required|integer|min:1|max:4',
             'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'urutan' => 'required|integer|min:0',
         ]);
+        $data['divisi'] = $data['komisi'] ?? $data['divisi'] ?? null;
 
         if ($request->hasFile('foto')) {
             if ($struktur->foto) {

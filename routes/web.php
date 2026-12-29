@@ -42,23 +42,23 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:admin,pengurus')
         ->name('aspirasi.index');
     Route::patch('/dashboard/aspirasi/{aspirasi}', [AspirasiController::class, 'update'])
-        ->middleware('role:pengurus')
+        ->middleware('role:admin,pengurus')
         ->name('aspirasi.update');
     Route::post('/dashboard/aspirasi/{aspirasi}/rekap', [AspirasiController::class, 'sendRecap'])
-        ->middleware('role:pengurus')
+        ->middleware('role:admin,pengurus')
         ->name('aspirasi.recap');
     Route::post('/dashboard/aspirasi/{aspirasi}/hasil', [AspirasiController::class, 'finalize'])
         ->middleware('role:admin')
         ->name('aspirasi.finalize');
 
     Route::get('/dashboard/pembina', [PembinaController::class, 'index'])
-        ->middleware('role:pembina')
+        ->middleware('role:admin,pembina')
         ->name('pembina.index');
     Route::get('/dashboard/pembina/riwayat', [PembinaController::class, 'history'])
-        ->middleware('role:pembina')
+        ->middleware('role:admin,pembina')
         ->name('pembina.riwayat');
     Route::post('/dashboard/pembina/{aspirasi}', [PembinaController::class, 'approve'])
-        ->middleware('role:pembina')
+        ->middleware('role:admin,pembina')
         ->name('pembina.approve');
 
     Route::get('/dashboard/mading', [MadingController::class, 'index'])

@@ -14,8 +14,9 @@
     </div>
 
     <div class="surface">
-        @foreach($madings as $mading)
-            <article class="data-row">
+        @forelse($madings as $mading)
+            <article class="data-row" style="gap:16px;align-items:flex-start">
+                @if($mading->gambar)<img src="{{ asset("storage/".$mading->gambar) }}" alt="{{ $mading->judul }}" style="width:120px;height:90px;object-fit:cover;border-radius:10px">@endif
                 <div class="data-main">
                     <b>{{ $mading->judul }}</b>
                     <small>{{ ucfirst($mading->status) }} · {{ $mading->kategori }}</small>
@@ -33,7 +34,8 @@
                     </div>
                 @endif
             </article>
-        @endforeach
+        @empty<p class="muted">Belum ada konten mading. Klik “Buat Mading” untuk mulai.</p>
+        @endforelse
     </div>
     {{ $madings->links() }}
 </section>

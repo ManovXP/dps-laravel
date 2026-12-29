@@ -4,11 +4,19 @@
 <section class="narrow-section">
     <span class="eyebrow">RUANG EVALUASI</span>
     <h1>Setiap cerita<br><em>membantu kami tumbuh.</em></h1>
-    <p>Bagikan kesan dan pesanmu untuk kegiatan DPS sebagai bahan evaluasi bersama.</p>
+    <p>Bagikan penilaian tentang kegiatan, pelayanan, atau kinerja DPS sebagai bahan evaluasi bersama.</p>
     <form class="form-card" method="POST" action="{{ route('event.feedback') }}">
         @csrf
-        <label>Pilih kegiatan
-            <select name="event_id" required>
+        <label>Jenis kesan dan pesan
+            <select name="kategori" id="feedback-category" required>
+                @foreach(['Kegiatan DPS','Pelayanan DPS','Kinerja Pengurus','Lainnya'] as $category)
+                    <option value="{{ $category }}" @selected(old('kategori','Kegiatan DPS') === $category)>{{ $category }}</option>
+                @endforeach
+            </select>
+        </label>
+        <label id="event-field">Pilih kegiatan
+            <select name="event_id" id="feedback-event">
+                <option value="">Pilih kegiatan</option>
                 @foreach($events as $e)
                     <option value="{{ $e->id }}" @selected(old('event_id') == $e->id)>{{ $e->nama }}</option>
                 @endforeach
@@ -17,7 +25,7 @@
         </label>
         <label>Bagaimana pengalamanmu?</label>
         <div class="rating-grid">
-            @foreach([1=>'Kurang Baik',2=>'Cukup',3=>'Baik',4=>'Seru'] as $v=>$t)
+            @foreach([1=>'Kurang Baik',2=>'Cukup Baik',3=>'Baik',4=>'Sangat Baik'] as $v=>$t)
                 <label>
                     <input type="radio" name="rating" value="{{ $v }}" @checked(old('rating') == $v) required>
                     <span>☆<small>{{ $t }}</small></span>
@@ -38,6 +46,8 @@
             @foreach($approvedFeedback as $item)
                 <article class="quote">
                     <b>{{ $item->nama ?: 'Anonim' }}</b>
+                    <p><b>{{ $item->kategori ?: 'Kegiatan DPS' }}</b> · {{ [1=>'Kurang Baik',2=>'Cukup Baik',3=>'Baik',4=>'Sangat Baik'][$item->rating] ?? '—' }}</p>
+                    @if($item->kesan)<p>{{ $item->kesan }}</p>@endif
                     <p>{{ $item->pesan }}</p>
                     @if($item->event)<small>{{ $item->event->nama }}</small>@endif
                 </article>
@@ -45,4 +55,22 @@
         </section>
     @endif
 </section>
+@push('scripts')
+<script>
+(function () {
+    const category = document.getElementById('feedback-category');
+    const eventField = document.getElementById('event-field');
+    const eventSelect = document.getElementById('feedback-event');
+    if (!category || !eventField || !eventSelect) return;
+    function syncEventField() {
+        const required = category.value === 'Kegiatan DPS';
+        eventField.hidden = !required;
+        eventSelect.required = required;
+        if (!required) eventSelect.value = '';
+    }
+    category.addEventListener('change', syncEventField);
+    syncEventField();
+})();
+</script>
+@endpush
 @endsection

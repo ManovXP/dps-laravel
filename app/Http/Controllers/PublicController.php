@@ -9,6 +9,7 @@ use App\Models\ProgramKerja;
 use App\Models\StrukturPengurus;
 use App\Models\KesanPesan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PublicController extends Controller
 {
@@ -22,6 +23,8 @@ class PublicController extends Controller
                 ->take(3)
                 ->get(),
             'galeris' => Galeri::latest()->take(6)->get(),
+            'feedbacks' => KesanPesan::where('is_approved', true)->with('event')->latest()->take(6)->get(),
+            'pengurus' => StrukturPengurus::orderBy('urutan')->get(),
             'nearestProker' => ProgramKerja::where('is_published', true)
                 ->whereDate('tanggal_mulai', '>=', now()->toDateString())
                 ->orderBy('tanggal_mulai')
@@ -63,7 +66,7 @@ class PublicController extends Controller
     public function lapor()
     {
         return view('public.lapor', [
-            'categories' => \DB::table('kategori_kontens')->where('jenis', 'aspirasi')->pluck('nama'),
+            'categories' => DB::table('kategori_kontens')->where('jenis', 'aspirasi')->pluck('nama'),
         ]);
     }
 

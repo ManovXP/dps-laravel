@@ -7,7 +7,10 @@
         @forelse($feedback as $item)
             <article class="data-row">
                 <div class="data-main">
-                    <b>{{ $item->nama ?: 'Anonim' }} · Rating {{ $item->rating }}</b>
+                    @php($ratingLabels = [1 => 'Kurang Baik', 2 => 'Cukup Baik', 3 => 'Baik', 4 => 'Sangat Baik'])
+                    <b>{{ $item->nama ?: 'Anonim' }} · {{ $ratingLabels[$item->rating] ?? 'Penilaian' }}</b>
+                    <small>Kategori: {{ $item->kategori ?: 'Kegiatan DPS' }}</small>
+                    @if($item->kesan)<small>Kesan: {{ $item->kesan }}</small>@endif
                     <small>{{ $item->event?->nama }}</small>
                     <p>{{ $item->pesan }}</p>
                 </div>

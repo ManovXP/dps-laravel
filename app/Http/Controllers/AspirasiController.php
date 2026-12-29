@@ -8,7 +8,6 @@ use App\Models\KesanPesan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
 
@@ -63,7 +62,8 @@ class AspirasiController extends Controller
     public function feedback(Request $request)
     {
         $data = $request->validate([
-            'event_id' => 'required|exists:events,id',
+            'kategori' => 'required|string|in:Kegiatan DPS,Pelayanan DPS,Kinerja Pengurus,Lainnya',
+            'event_id' => 'nullable|required_if:kategori,Kegiatan DPS|exists:events,id',
             'nama' => 'nullable|string|max:100',
             'rating' => 'required|integer|min:1|max:4',
             'kesan' => 'nullable|string|max:2000',

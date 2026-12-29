@@ -26,20 +26,5 @@
     </div>
 </section>
 
-<section class="section">
-    <div class="section-head"><span class="eyebrow">STRUKTUR ORGANISASI</span><h2>Pengurus DPS</h2></div>
-    <div class="cards">
-        @forelse($pengurus as $person)
-            <article class="content-card">
-                @if($person->foto)
-                    <img class="media-cover" src="{{ asset('storage/'.$person->foto) }}" alt="{{ $person->nama }}">
-                @endif
-                <h3>{{ $person->nama }}</h3>
-                <p><b>{{ $person->jabatan }}</b><br>{{ $person->divisi ?: 'DPS SMAIT Nurul Fikri' }}</p>
-            </article>
-        @empty
-            <div class="empty-state">Struktur pengurus belum ditambahkan.</div>
-        @endforelse
-    </div>
-</section>
+@include('public.partials.org-chart', ['pengurus' => $pengurus])
 @endsection

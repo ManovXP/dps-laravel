@@ -169,12 +169,16 @@ class AdminController extends Controller
             'events',
             'kesan_pesans',
             'kategori_kontens',
+            'struktur_pengurus',
         ];
 
         $out = "-- DPS SMAIT Nurul Fikri backup\n";
         $out .= "SET FOREIGN_KEY_CHECKS=0;\n";
 
         foreach ($tables as $table) {
+            if (! DB::getSchemaBuilder()->hasTable($table)) {
+                continue;
+            }
             $rows = DB::table($table)->get();
             $out .= "\n-- Table: {$table}\n";
             foreach ($rows as $row) {

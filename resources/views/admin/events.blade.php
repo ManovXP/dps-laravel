@@ -11,15 +11,25 @@
         <button class="primary-btn" type="submit">Tambah Event</button>
     </form>
     <div class="surface" style="margin-top:16px">
-        @foreach($events as $event)
+        @forelse($events as $event)
             <article class="data-row">
                 <div class="data-main"><b>{{ $event->nama }}</b><small>{{ $event->tanggal?->format('d M Y') }}</small></div>
-                <form method="POST" action="{{ route('events.destroy', $event) }}">
+                <details style="margin-top:10px"><summary class="soft-btn" style="display:inline-block;cursor:pointer">Edit Event</summary>
+                    <form method="POST" action="{{ route('events.update',$event) }}" style="margin-top:12px">
+                        @csrf @method('PUT')
+                        <label>Nama event<input name="nama" value="{{ $event->nama }}" required></label>
+                        <label>Tanggal<input type="date" name="tanggal" value="{{ $event->tanggal?->format('Y-m-d') }}"></label>
+                        <label>Deskripsi<textarea name="deskripsi">{{ $event->deskripsi }}</textarea></label>
+                        <button class="primary-btn">Simpan Perubahan</button>
+                    </form>
+                </details>
+                <form method="POST" action="{{ route('events.destroy', $event) }}" style="margin-top:8px">
                     @csrf @method('DELETE')
-                    <button class="danger-btn" type="submit">Hapus</button>
+                    <button class="danger-btn" type="submit" onclick="return confirm('Hapus event ini?')">Hapus</button>
                 </form>
             </article>
-        @endforeach
+        @empty<p class="muted">Belum ada event. Tambahkan event pertama melalui formulir di atas.</p>
+        @endforelse
         {{ $events->links() }}
     </div>
 </section>

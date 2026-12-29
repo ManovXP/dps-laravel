@@ -8,12 +8,17 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
   <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/site-components.css') }}">
+  <link rel="icon" href="{{ asset('images/logo-dps.png') }}">
 </head>
 <body class="workspace-body">
 <div class="workspace-shell">
   <aside class="sidebar" id="sidebar">
     <a class="side-brand" href="{{ route('home') }}">
-      <span class="brand-emblem">DPS</span>
+      <span class="brand-emblem logo-frame">
+        <img src="{{ asset('images/logo-dps.png') }}" alt="Logo DPS" onerror="this.style.display='none'">
+        <span class="logo-fallback">DPS</span>
+      </span>
       <span><b>DPS SMAIT NF</b><small>Student Representative</small></span>
     </a>
     <div class="side-caption">MENU UTAMA</div>
@@ -21,6 +26,9 @@
     @if($role === 'admin')
       <a class="side-link {{ request()->routeIs('admin.index') ? 'active' : '' }}" href="{{ route('admin.index') }}"><span>⌂</span> Beranda</a>
       <a class="side-link {{ request()->routeIs('admin.mading') ? 'active' : '' }}" href="{{ route('admin.mading') }}"><span>▤</span> Persetujuan Mading</a>
+      <a class="side-link {{ request()->routeIs('mading.index') ? 'active' : '' }}" href="{{ route('mading.index') }}"><span>▤</span> Daftar Mading</a>
+      <a class="side-link {{ request()->routeIs('pembina.index') ? 'active' : '' }}" href="{{ route('pembina.index') }}"><span>✓</span> Persetujuan Rekap</a>
+      <a class="side-link {{ request()->routeIs('pembina.riwayat') ? 'active' : '' }}" href="{{ route('pembina.riwayat') }}"><span>▤</span> Riwayat ACC</a>
       <a class="side-link {{ request()->routeIs('aspirasi.index') ? 'active' : '' }}" href="{{ route('aspirasi.index') }}"><span>✉</span> Penyampaian Aspirasi</a>
       <a class="side-link {{ request()->routeIs('admin.users*') ? 'active' : '' }}" href="{{ route('admin.users') }}"><span>♙</span> Kelola Akun</a>
       <a class="side-link {{ request()->routeIs('admin.categories*') ? 'active' : '' }}" href="{{ route('admin.categories') }}"><span>▦</span> Kelola Kategori</a>
@@ -37,7 +45,7 @@
       <a class="side-link {{ request()->routeIs('pembina.riwayat') ? 'active' : '' }}" href="{{ route('pembina.riwayat') }}"><span>▤</span> Riwayat ACC</a>
     @else
       <a class="side-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}"><span>⌂</span> Beranda</a>
-      <a class="side-link {{ request()->routeIs('mading.*') ? 'active' : '' }}" href="{{ route('mading.create') }}"><span>▤</span> Kelola Mading</a>
+      <a class="side-link {{ request()->routeIs('mading.*') ? 'active' : '' }}" href="{{ route('mading.index') }}"><span>▤</span> Kelola Mading</a>
       <a class="side-link {{ request()->routeIs('galeri.manage') ? 'active' : '' }}" href="{{ route('galeri.manage') }}"><span>▧</span> Kelola Galeri</a>
       <a class="side-link {{ request()->routeIs('proker.manage') ? 'active' : '' }}" href="{{ route('proker.manage') }}"><span>◇</span> Program Kerja</a>
       <a class="side-link {{ request()->routeIs('aspirasi.index') ? 'active' : '' }}" href="{{ route('aspirasi.index') }}"><span>✉</span> Rekap Aspirasi</a>

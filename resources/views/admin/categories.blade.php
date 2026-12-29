@@ -32,17 +32,17 @@
                 @foreach($categories as $c)
                     <tr>
                         <td>
-                            <form method="POST" action="{{ route('admin.categories.update', $c->id) }}" style="display:flex;gap:8px">
-                                @csrf @method('PATCH')
-                                <input name="nama" value="{{ $c->nama }}" required>
+                            <input form="cat-update-{{ $c->id }}" name="nama" value="{{ $c->nama }}" required>
                         </td>
                         <td>
-                                <select name="jenis">
+                                <select form="cat-update-{{ $c->id }}" name="jenis">
                                     <option value="aspirasi" @selected($c->jenis === 'aspirasi')>Aspirasi</option>
                                     <option value="mading" @selected($c->jenis === 'mading')>Mading</option>
                                 </select>
                         </td>
                         <td>
+                            <form id="cat-update-{{ $c->id }}" method="POST" action="{{ route('admin.categories.update', $c->id) }}" style="display:inline">
+                                @csrf @method('PATCH')
                                 <button class="soft-btn" type="submit">Simpan</button>
                             </form>
                             <form method="POST" action="{{ route('admin.categories.delete', $c->id) }}" style="display:inline">
