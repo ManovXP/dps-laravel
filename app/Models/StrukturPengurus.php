@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\PublicStorageUrl;
 use Illuminate\Database\Eloquent\Model;
 
 class StrukturPengurus extends Model
@@ -32,5 +33,10 @@ class StrukturPengurus extends Model
             'level' => 'integer',
             'urutan' => 'integer',
         ];
+    }
+
+    public function getFotoUrlAttribute(): ?string
+    {
+        return PublicStorageUrl::make($this->getAttribute('foto'));
     }
 }

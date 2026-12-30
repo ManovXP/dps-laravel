@@ -16,7 +16,9 @@
     <div class="surface">
         @forelse($madings as $mading)
             <article class="data-row" style="gap:16px;align-items:flex-start">
-                @if($mading->gambar)<img src="{{ asset("storage/".$mading->gambar) }}" alt="{{ $mading->judul }}" style="width:120px;height:90px;object-fit:cover;border-radius:10px">@endif
+                @if($mading->gambar_url)
+                    <img src="{{ $mading->gambar_url }}" alt="{{ $mading->judul }}" style="width:120px;height:90px;object-fit:cover;border-radius:10px">
+                @endif
                 <div class="data-main">
                     <b>{{ $mading->judul }}</b>
                     <small>{{ ucfirst($mading->status) }} · {{ $mading->kategori }}</small>

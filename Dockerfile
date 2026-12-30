@@ -19,4 +19,4 @@ RUN mkdir -p storage/framework/sessions storage/framework/views \
     storage/app/private storage/app/backups bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 
-CMD ["sh", "-c", "mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache/data storage/app/public storage/app/private storage/app/backups && chmod -R 775 storage bootstrap/cache && ([ -L public/storage ] || php artisan storage:link || true) && php artisan config:clear && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
+CMD ["sh", "-c", "mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache/data storage/app/public storage/app/private storage/app/backups && chmod -R 775 storage bootstrap/cache && rm -rf public/storage && php artisan storage:link && php artisan config:clear && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]

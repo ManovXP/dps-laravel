@@ -27,7 +27,9 @@
         @forelse($prokers as $p)
             <article class="data-row" style="display:block;margin:14px 0;padding:18px">
                 <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
-                    @if($p->dokumentasi)<img src="{{ asset('storage/'.$p->dokumentasi) }}" alt="Dokumentasi {{ $p->nama }}" style="width:150px;height:110px;object-fit:cover;border-radius:12px">@endif
+                    @if($p->dokumentasi_url)
+                        <img src="{{ $p->dokumentasi_url }}" alt="Dokumentasi {{ $p->nama }}" style="width:150px;height:110px;object-fit:cover;border-radius:12px">
+                    @endif
                     <div class="data-main"><b>{{ $p->nama }}</b><small>{{ $p->is_published ? 'Publik' : 'Internal' }} · Anggaran: {{ $p->anggaran ? 'Rp '.number_format($p->anggaran,0,',','.') : '—' }}</small><small>{{ $p->tanggal_mulai?->format('d M Y') ?? 'Tanggal belum ditentukan' }} @if($p->tanggal_selesai) – {{ $p->tanggal_selesai->format('d M Y') }} @endif</small></div>
                 </div>
                 <details style="margin-top:14px"><summary class="soft-btn" style="display:inline-block;cursor:pointer">Edit Program</summary>

@@ -7,8 +7,8 @@
     <span class="tag">{{ $mading->kategori }}</span>
     <h1>{{ $mading->judul }}</h1>
     <small class="muted">{{ $mading->published_at?->format('d M Y') }}</small>
-    @if($mading->gambar)
-        <img src="{{ asset('storage/'.$mading->gambar) }}" alt="{{ $mading->judul }}">
+    @if($mading->gambar_url)
+        <img src="{{ $mading->gambar_url }}" alt="{{ $mading->judul }}">
     @endif
     <div class="article-content">{!! nl2br(e($mading->isi)) !!}</div>
 </article>

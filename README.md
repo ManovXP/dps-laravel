@@ -73,6 +73,7 @@ Semua password di database disimpan dalam bentuk hash. Admin dapat menambah akun
 - Daftar kelas pada formulir merupakan pilihan awal yang dapat disesuaikan dengan pembagian kelas aktif sekolah.
 - Kategori aspirasi awal mengikuti kategori yang tertulis di SRS.
 - Batas upload awal: gambar 5 MB; file galeri hingga 25 MB.
+- Untuk deployment Railway, pasang persistent volume pada `/app/storage/app/public` agar upload tidak hilang saat container diganti. Symlink `public/storage` dibuat ulang saat startup dan tidak perlu disimpan di Git.
 - Backup manual menghasilkan file SQL di `storage/app/backups`. Penjadwalan backup otomatis perlu diaktifkan sesuai kemampuan hosting/server dan diuji pada lingkungan deployment.
 - Pengiriman notifikasi email/SMS belum diaktifkan karena SRS tidak menentukan kanal notifikasi atau kredensial pengirim.
 - Konten profil, struktur pengurus, agenda, dokumentasi, dan data program kerja awal perlu diisi oleh Admin/Pengurus sesuai data resmi sekolah.

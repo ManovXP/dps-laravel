@@ -2,9 +2,9 @@
     <span class="photo-cropper-label">Foto pengurus</span>
     <div class="photo-cropper-frame">
         <canvas width="300" height="300" data-crop-canvas aria-label="Pratinjau crop foto pengurus"></canvas>
-        @if($person?->foto && \Illuminate\Support\Facades\Storage::disk('public')->exists($person->foto))
+        @if($person?->foto_url)
             <img class="photo-cropper-current"
-                src="{{ asset('storage/' . ltrim($person->foto, '/')) }}" alt="Foto {{ $person->nama }}">
+                src="{{ $person->foto_url }}" alt="Foto {{ $person->nama }}">
         @else
             <span class="photo-cropper-placeholder">Pilih foto</span>
         @endif

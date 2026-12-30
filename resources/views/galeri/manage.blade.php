@@ -9,7 +9,11 @@
     @forelse($galeris as $g)
       <div class="data-row">
         <div class="data-main"><b>{{ $g->judul }}</b><small>{{ $g->tanggal_kegiatan?->format('d M Y') ?? 'Tanggal belum diisi' }} · {{ $g->deskripsi }}</small></div>
-        <a class="small-link" href="{{ asset('storage/'.$g->file) }}" target="_blank" rel="noopener">Lihat file ↗</a>
+        @if($g->file_url)
+          <a class="small-link" href="{{ $g->file_url }}" target="_blank" rel="noopener">Lihat file ↗</a>
+        @else
+          <span class="muted">File tidak ditemukan</span>
+        @endif
         <details style="margin-top:10px">
           <summary class="soft-btn" style="display:inline-block;cursor:pointer">Edit Dokumentasi</summary>
           <form method="POST" action="{{ route('galeri.update', $g) }}" enctype="multipart/form-data" class="work-form" style="margin-top:12px">

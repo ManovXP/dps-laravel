@@ -31,8 +31,8 @@
     <div class="cards">
         @forelse($madings as $m)
             <article class="content-card">
-                @if($m->gambar)
-                    <img class="media-cover" src="{{ asset('storage/'.$m->gambar) }}" alt="{{ $m->judul }}">
+                @if($m->gambar_url)
+                    <img class="media-cover" src="{{ $m->gambar_url }}" alt="{{ $m->judul }}">
                 @endif
                 <span class="tag">{{ $m->kategori }}</span>
                 <h3>{{ $m->judul }}</h3>
@@ -55,12 +55,14 @@
     <div class="gallery-grid">
         @forelse($galeris as $g)
             <article class="gallery-item">
-                @if(strtolower(pathinfo($g->file, PATHINFO_EXTENSION)) === 'mp4')
+                @if($g->file_url && strtolower(pathinfo($g->file, PATHINFO_EXTENSION)) === 'mp4')
                     <video controls preload="metadata">
-                        <source src="{{ asset('storage/'.$g->file) }}" type="video/mp4">
+                        <source src="{{ $g->file_url }}" type="video/mp4">
                     </video>
+                @elseif($g->file_url)
+                    <img src="{{ $g->file_url }}" alt="{{ $g->judul }}">
                 @else
-                    <img src="{{ asset('storage/'.$g->file) }}" alt="{{ $g->judul }}">
+                    <div class="media-placeholder">File dokumentasi tidak tersedia.</div>
                 @endif
                 <div>
                     <b>{{ $g->judul }}</b>

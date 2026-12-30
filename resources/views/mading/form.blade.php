@@ -26,7 +26,9 @@
             <textarea name="isi" rows="8" required>{{ old('isi', $mading->isi) }}</textarea>
             @error('isi')<small class="error-text">{{ $message }}</small>@enderror
         </label>
-        @if($mading->gambar)<img src="{{ asset('storage/'.$mading->gambar) }}" alt="Gambar mading saat ini" style="max-width:100%;max-height:240px;object-fit:contain;border-radius:12px">@endif
+        @if($mading->gambar_url)
+            <img src="{{ $mading->gambar_url }}" alt="Gambar mading saat ini" style="max-width:100%;max-height:240px;object-fit:contain;border-radius:12px">
+        @endif
         <label>Gambar (opsional)
             <input type="file" name="gambar" accept="image/png,image/jpeg,image/webp">
             <small class="muted">JPG/PNG/WebP, maksimal 5 MB.</small>
