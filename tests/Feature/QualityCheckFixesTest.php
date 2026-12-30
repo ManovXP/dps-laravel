@@ -11,7 +11,9 @@ use App\Models\StrukturPengurus;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Database\Seeders\DpsEventSeeder;
 use Tests\TestCase;
 
@@ -64,6 +66,108 @@ class QualityCheckFixesTest extends TestCase
         $this->get(route('galeri.manage'))->assertOk();
         $this->get(route('events.manage'))->assertOk();
         $this->get(route('kesan-pesan.manage'))->assertOk();
+    }
+
+    public function test_admin_can_edit_and_delete_published_mading_from_mading_list(): void
+    {
+        $admin = $this->createUser('admin');
+        Storage::fake('public');
+        Storage::disk('public')->put('mading/cover.jpg', 'cover');
+        DB::table('kategori_kontens')->insert([
+            'jenis' => 'mading',
+            'nama' => 'Informasi',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $mading = Mading::create([
+            'judul' => 'Mading Terbit',
+            'isi' => 'Konten yang sudah dipublikasikan.',
+            'kategori' => 'Informasi',
+            'gambar' => 'mading/cover.jpg',
+            'status' => 'terbit',
+            'submitted_by' => $admin->id,
+            'published_at' => now(),
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('mading.index'))
+            ->assertOk()
+            ->assertSee(route('mading.edit', $mading), false)
+            ->assertSee('Yakin ingin menghapus mading ini?', false);
+
+        $this->get(route('mading.edit', $mading))
+            ->assertOk()
+            ->assertSee('Edit konten')
+            ->assertSee('Simpan Perubahan');
+
+        $this->put(route('mading.update', $mading), [
+            'judul' => 'Mading Terbit Diperbarui',
+            'isi' => 'Konten terbaru yang sudah dipublikasikan.',
+            'kategori' => 'Informasi',
+        ])->assertSessionHas('success', 'Mading berhasil diperbarui.');
+
+        $this->assertDatabaseHas('madings', [
+            'id' => $mading->id,
+            'judul' => 'Mading Terbit Diperbarui',
+            'status' => 'terbit',
+        ]);
+
+        $this->delete(route('mading.destroy', $mading))
+            ->assertRedirect(route('mading.index'))
+            ->assertSessionHas('success', 'Mading berhasil dihapus.');
+
+        $this->assertDatabaseMissing('madings', ['id' => $mading->id]);
+        Storage::disk('public')->assertMissing('mading/cover.jpg');
+    }
+
+    public function test_admin_can_delete_a_backup_file_and_its_history_record(): void
+    {
+        $admin = $this->createUser('admin');
+        $filename = 'dps-backup-test-' . bin2hex(random_bytes(8)) . '.sql';
+        $directory = storage_path('app/backups');
+        File::ensureDirectoryExists($directory);
+        $path = $directory . DIRECTORY_SEPARATOR . $filename;
+        File::put($path, '-- test backup');
+
+        DB::table('backups')->insert([
+            'nama_file' => $filename,
+            'status' => 'Berhasil',
+            'created_by' => $admin->id,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        try {
+            $this->actingAs($admin)
+                ->delete(route('admin.backup.destroy', $filename))
+                ->assertSessionHas('success', 'File backup berhasil dihapus.');
+
+            $this->assertDatabaseMissing('backups', ['nama_file' => $filename]);
+            $this->assertFileDoesNotExist($path);
+        } finally {
+            File::delete($path);
+        }
+    }
+
+    public function test_backup_history_is_retained_when_its_file_is_missing(): void
+    {
+        $admin = $this->createUser('admin');
+        $filename = 'dps-backup-missing-' . bin2hex(random_bytes(8)) . '.sql';
+
+        DB::table('backups')->insert([
+            'nama_file' => $filename,
+            'status' => 'Berhasil',
+            'created_by' => $admin->id,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.backup.destroy', $filename))
+            ->assertSessionHas('error', 'File backup tidak ditemukan.');
+
+        $this->assertDatabaseHas('backups', ['nama_file' => $filename]);
     }
 
     public function test_program_kerja_edit_route_loads_the_existing_record(): void

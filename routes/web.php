@@ -128,6 +128,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/backup', [AdminController::class, 'backup'])->name('admin.backup');
         Route::post('/backup', [AdminController::class, 'createBackup'])->name('admin.backup.create');
         Route::get('/backup/{name}/download', [AdminController::class, 'downloadBackup'])->name('admin.backup.file.download');
+        Route::delete('/backup/{filename}', [AdminController::class, 'destroyBackup'])
+            ->where('filename', '[A-Za-z0-9._-]+')
+            ->name('admin.backup.destroy');
         Route::post('/backup-database', [DatabaseBackupController::class, 'download'])->name('admin.backup.download');
         Route::get('/aktivitas', [AdminController::class, 'activityLog'])->name('admin.activity');
     });

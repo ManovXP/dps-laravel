@@ -26,10 +26,11 @@
                         <small class="warning-text">Catatan: {{ $mading->rejection_note }}</small>
                     @endif
                 </div>
-                @if(in_array($mading->status, ['draft', 'ditolak'], true))
+                @if(Auth::user()->role === 'admin' || in_array($mading->status, ['draft', 'ditolak'], true))
                     <div>
                         <a class="soft-btn" href="{{ route('mading.edit', $mading) }}">Edit / Ajukan Ulang</a>
-                        <form method="POST" action="{{ route('mading.destroy', $mading) }}" style="display:inline">
+                        <form method="POST" action="{{ route('mading.destroy', $mading) }}" style="display:inline"
+                            onsubmit="return confirm('Yakin ingin menghapus mading ini? Tindakan ini tidak dapat dibatalkan.');">
                             @csrf @method('DELETE')
                             <button class="danger-btn" type="submit">Hapus</button>
                         </form>

@@ -74,14 +74,18 @@ class MadingController extends Controller
             $data['gambar'] = $request->file('gambar')->store('mading', 'public');
         }
 
-        $data['status'] = $request->boolean('save_draft') ? 'draft' : 'menunggu';
+        $data['status'] = $request->boolean('save_draft')
+            ? 'draft'
+            : ($mading->status === 'terbit' && Auth::user()->role === 'admin' ? 'terbit' : 'menunggu');
         $data['rejection_note'] = null;
         $mading->update($data);
 
         return redirect()->route('mading.index')
-            ->with('success', $data['status'] === 'draft'
-                ? 'Perubahan draft disimpan.'
-                : 'Mading dikirim ulang untuk ditinjau.');
+            ->with('success', match ($data['status']) {
+                'draft' => 'Perubahan draft disimpan.',
+                'terbit' => 'Mading berhasil diperbarui.',
+                default => 'Mading dikirim ulang untuk ditinjau.',
+            });
     }
 
     public function destroy(Mading $mading)

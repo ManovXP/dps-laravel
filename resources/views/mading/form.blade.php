@@ -34,7 +34,9 @@
             <small class="muted">JPG/PNG/WebP, maksimal 5 MB.</small>
             @error('gambar')<small class="error-text">{{ $message }}</small>@enderror
         </label>
-        <button class="btn primary" type="submit">Ajukan ke Admin</button>
+        <button class="btn primary" type="submit">
+            {{ $mading->exists && $mading->status === 'terbit' && Auth::user()->role === 'admin' ? 'Simpan Perubahan' : 'Ajukan ke Admin' }}
+        </button>
         <button class="soft-btn" type="submit" name="save_draft" value="1">Simpan sebagai Draft</button>
     </form>
 </section>

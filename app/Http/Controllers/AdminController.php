@@ -223,6 +223,47 @@ class AdminController extends Controller
         return response()->download($path, $name);
     }
 
+    public function destroyBackup(string $filename)
+    {
+        $safeFilename = basename($filename);
+        if (
+            $safeFilename !== $filename
+            || ! preg_match('/\A[A-Za-z0-9][A-Za-z0-9._-]*\.sql\z/', $safeFilename)
+        ) {
+            return back()->with('error', 'Nama file backup tidak valid.');
+        }
+
+        $backup = DB::table('backups')->where('nama_file', $safeFilename)->first();
+        if (! $backup) {
+            return back()->with('error', 'File backup tidak ditemukan.');
+        }
+
+        $directory = realpath(storage_path('app/backups'));
+        if ($directory === false) {
+            return back()->with('error', 'File backup tidak ditemukan.');
+        }
+
+        $candidatePath = $directory . DIRECTORY_SEPARATOR . $safeFilename;
+        $path = realpath($candidatePath);
+        if (
+            $path === false
+            || dirname($path) !== $directory
+            || \is_link($candidatePath)
+            || ! File::isFile($path)
+        ) {
+            return back()->with('error', 'File backup tidak ditemukan.');
+        }
+
+        if (! File::delete($candidatePath)) {
+            return back()->with('error', 'File backup gagal dihapus.');
+        }
+
+        DB::table('backups')->where('nama_file', $safeFilename)->delete();
+        AktivitasLog::record('Backup database dihapus', $safeFilename);
+
+        return back()->with('success', 'File backup berhasil dihapus.');
+    }
+
     private function counts(): array
     {
         return [

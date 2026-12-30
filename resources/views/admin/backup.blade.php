@@ -29,6 +29,12 @@
                 </div>
                 <span class="pill green">{{ $b->status }}</span>
                 <a class="soft-btn" href="{{ route('admin.backup.file.download', $b->nama_file) }}">Unduh SQL</a>
+                <form method="POST" action="{{ route('admin.backup.destroy', $b->nama_file) }}" style="display:inline"
+                    onsubmit="return confirm('Yakin ingin menghapus file backup ini? Tindakan ini tidak dapat dibatalkan.');">
+                    @csrf
+                    @method('DELETE')
+                    <button class="danger-btn" type="submit">Hapus</button>
+                </form>
             </div>
         @empty
             <p class="muted">Belum ada riwayat backup.</p>
