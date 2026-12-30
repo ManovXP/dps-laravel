@@ -14,6 +14,10 @@
             @csrf
             <button class="primary-btn" type="submit">+ Buat Backup Sekarang</button>
         </form>
+        <form method="POST" action="{{ route('admin.backup.download') }}" class="inline-block" style="margin-top:12px">
+            @csrf
+            <button class="primary-btn" type="submit">Download Backup Database (.sql)</button>
+        </form>
     </div>
     <div class="surface" style="margin-top:16px">
         <h2>Riwayat backup</h2>
@@ -24,7 +28,7 @@
                     <small>{{ \Carbon\Carbon::parse($b->created_at)->format('d M Y H:i') }}</small>
                 </div>
                 <span class="pill green">{{ $b->status }}</span>
-                <a class="soft-btn" href="{{ route('admin.backup.download', $b->nama_file) }}">Unduh SQL</a>
+                <a class="soft-btn" href="{{ route('admin.backup.file.download', $b->nama_file) }}">Unduh SQL</a>
             </div>
         @empty
             <p class="muted">Belum ada riwayat backup.</p>

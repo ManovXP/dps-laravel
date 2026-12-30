@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AspirasiController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DatabaseBackupController;
 use App\Http\Controllers\GaleriController;
 use App\Http\Controllers\MadingController;
 use App\Http\Controllers\PembinaController;
@@ -126,7 +127,8 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/backup', [AdminController::class, 'backup'])->name('admin.backup');
         Route::post('/backup', [AdminController::class, 'createBackup'])->name('admin.backup.create');
-        Route::get('/backup/{name}/download', [AdminController::class, 'downloadBackup'])->name('admin.backup.download');
+        Route::get('/backup/{name}/download', [AdminController::class, 'downloadBackup'])->name('admin.backup.file.download');
+        Route::post('/backup-database', [DatabaseBackupController::class, 'download'])->name('admin.backup.download');
         Route::get('/aktivitas', [AdminController::class, 'activityLog'])->name('admin.activity');
     });
 
