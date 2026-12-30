@@ -21,6 +21,7 @@
       </span>
       <span><b>DPS SMAIT NF</b><small>Student Representative</small></span>
     </a>
+    <nav class="sidebar-nav" aria-label="Navigasi workspace">
     <div class="side-caption">MENU UTAMA</div>
     @php($role = Auth::user()->role)
     @if($role === 'admin')
@@ -53,15 +54,17 @@
       <a class="side-link {{ request()->routeIs('kesan-pesan.manage') ? 'active' : '' }}" href="{{ route('kesan-pesan.manage') }}"><span>✉</span> Moderasi Kesan</a>
       <a class="side-link {{ request()->routeIs('struktur.manage') ? 'active' : '' }}" href="{{ route('struktur.manage') }}"><span>♙</span> Struktur Pengurus</a>
     @endif
+    </nav>
     <div class="sidebar-bottom">
       <div class="profile-mini"><span class="avatar">{{ mb_strtoupper(mb_substr(Auth::user()->name,0,1)) }}</span><span><b>{{ Auth::user()->name }}</b><small>{{ Auth::user()->jabatan ?: ucfirst($role) }}</small></span></div>
       <form method="POST" action="{{ route('logout') }}">@csrf<button class="logout-link" type="submit"><span>↪</span> Keluar</button></form>
       <a class="back-public" href="{{ route('home') }}">← Kembali ke website publik</a>
     </div>
   </aside>
+  <button class="sidebar-backdrop" type="button" aria-label="Tutup menu" tabindex="-1"></button>
   <main class="workspace-main">
     <header class="workspace-topbar">
-      <button class="mobile-menu" type="button" onclick="document.body.classList.toggle('sidebar-open')" aria-label="Buka menu">☰</button>
+      <button class="mobile-menu" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar">☰</button>
       <div class="breadcrumb">DPS Workspace <span>/</span> @yield('crumb','Beranda')</div>
       <div class="topbar-right"><span class="live-dot"></span><span>Workspace aktif</span><span class="top-avatar">{{ mb_strtoupper(mb_substr(Auth::user()->name,0,1)) }}</span></div>
     </header>
@@ -73,8 +76,24 @@
   </main>
 </div>
 <script>
-document.addEventListener('click', function(e) {
-  if (document.body.classList.contains('sidebar-open') && !e.target.closest('#sidebar') && !e.target.closest('.mobile-menu')) document.body.classList.remove('sidebar-open');
+const sidebarToggle = document.querySelector('.mobile-menu');
+const sidebarBackdrop = document.querySelector('.sidebar-backdrop');
+const sidebar = document.querySelector('#sidebar');
+function setSidebarOpen(open) {
+  document.body.classList.toggle('sidebar-open', open);
+  sidebarToggle.setAttribute('aria-expanded', String(open));
+}
+sidebarToggle.addEventListener('click', function () {
+  setSidebarOpen(!document.body.classList.contains('sidebar-open'));
+});
+sidebarBackdrop.addEventListener('click', function () { setSidebarOpen(false); });
+sidebar.querySelectorAll('a').forEach(function (link) {
+  link.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 700px)').matches) setSidebarOpen(false);
+  });
+});
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape') setSidebarOpen(false);
 });
 </script>
 @stack('scripts')
